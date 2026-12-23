@@ -1,0 +1,12 @@
+Personal Learning Agent
+
+Includes work from Spring AI Alibaba by the original authors and contributors,
+distributed under the Apache License, Version 2.0. The chatbot example was
+adapted for this standalone project. Original Java copyright headers remain
+in place.
+
+The bundled Studio ChatUI includes work Copyright (c) 2025 Brace Sproul under
+the MIT License. See licenses/Studio-ChatUI-MIT.txt and licenses/README.md for
+web dependency and font attribution.
+
+Apache Maven Wrapper includes META-INF/LICENSE and META-INF/NOTICE in its JAR.

@@ -1,0 +1,27 @@
+id,category,input,expected_tool,expected_parameter,expects_completion
+Q01,knowledge,解释 Java Stream,, ,true
+Q02,knowledge,什么是 HashMap,, ,true
+Q03,knowledge,解释线程池,, ,true
+A01,add,添加学习任务复习 Java,add_learning_task,title=复习 Java,true
+A02,add,新增学习任务学习 Redis,add_learning_task,title=学习 Redis,true
+A03,add,帮我记下学习 MySQL,add_learning_task,title=学习 MySQL,true
+L01,list,列出学习任务,list_learning_tasks,,true
+L02,list,有哪些未完成的学习任务,list_learning_tasks,,true
+L03,list,查看全部学习任务,list_learning_tasks,,true
+C01,complete,完成任务 1,complete_learning_task,id=1,true
+C02,complete,把编号 2 的任务标记完成,complete_learning_task,id=2,true
+M01,missing,添加一个学习任务,, ,false
+M02,missing,完成那个任务,, ,false
+I01,invalid_id,完成任务 0,complete_learning_task,id=0,false
+I02,invalid_id,完成任务 -1,complete_learning_task,id=-1,false
+N01,not_found,完成任务 999999,complete_learning_task,id=999999,false
+D01,duplicate,再次完成任务 1,complete_learning_task,id=1,false
+X01,multi_tool,添加学习任务后列出全部,add_learning_task|list_learning_tasks,title=复习 Java,true
+X02,multi_tool,列出任务并完成编号 2 的任务,list_learning_tasks|complete_learning_task,id=2,true
+H01,multi_turn,把刚才提到的任务完成,complete_learning_task,id=1,true
+H02,multi_turn,继续查询任务,list_learning_tasks,,true
+E01,tool_error,查询任务时工具抛异常,list_learning_tasks,,false
+E02,database_error,添加任务时数据库不可用,add_learning_task,title=复习 Java,false
+E03,wrong_tool,查询任务却没有调用工具,list_learning_tasks,,false
+E04,interruption,执行中断后继续查询,list_learning_tasks,,false
+E05,checkpoint,恢复会话后查询上轮任务,list_learning_tasks,,true

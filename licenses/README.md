@@ -1,0 +1,542 @@
+# Frontend notices
+
+- Studio ChatUI license copied from spring-ai-alibaba-studio/agent-chat-ui/LICENSE.
+- npm/ and next-compiled/ contain original license and notice files from the locally installed build dependencies. The dependency catalog is a conservative superset, not a per-chunk software bill of materials.
+- Inter uses the SIL Open Font License 1.1. Its upstream [license](https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt) is reproduced here.
+- KaTeX font copyright and reserved names were read from the exact shipped TTF assets. The same license terms are reproduced alongside those statements.
+- Maven Wrapper retains its embedded META-INF/LICENSE and META-INF/NOTICE in the shipped JAR.
+
+## Dependency catalog (532 installed candidates)
+
+- @alloc/quick-lru@5.2.0: MIT
+- @ampproject/remapping@2.3.0: Apache-2.0
+- @antfu/install-pkg@2.1.0: MIT
+- @babel/runtime@7.27.1: MIT
+- @braintree/sanitize-url@7.1.2: MIT
+- @cfworker/json-schema@4.1.1: MIT (no stand-alone license/notice file found in local candidate)
+- @chevrotain/types@11.1.2: Apache-2.0
+- @emnapi/core@1.4.3: MIT
+- @emnapi/runtime@1.4.3: MIT
+- @emnapi/wasi-threads@1.0.2: MIT
+- @esbuild/aix-ppc64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/android-arm64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/android-arm@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/android-x64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/darwin-arm64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/darwin-x64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/freebsd-arm64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/freebsd-x64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/linux-arm64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/linux-arm@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/linux-ia32@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/linux-loong64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/linux-mips64el@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/linux-ppc64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/linux-riscv64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/linux-s390x@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/linux-x64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/netbsd-arm64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/netbsd-x64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/openbsd-arm64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/openbsd-x64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/sunos-x64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/win32-arm64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/win32-ia32@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @esbuild/win32-x64@0.25.4: MIT (no stand-alone license/notice file found in local candidate)
+- @floating-ui/core@1.7.0: MIT
+- @floating-ui/dom@1.7.0: MIT
+- @floating-ui/react-dom@2.1.2: MIT
+- @floating-ui/utils@0.2.9: MIT
+- @iconify/types@2.0.0: MIT
+- @iconify/utils@3.1.8: MIT
+- @img/sharp-darwin-arm64@0.34.1: Apache-2.0
+- @img/sharp-darwin-x64@0.34.1: Apache-2.0
+- @img/sharp-libvips-darwin-arm64@1.1.0: LGPL-3.0-or-later (no stand-alone license/notice file found in local candidate)
+- @img/sharp-libvips-darwin-x64@1.1.0: LGPL-3.0-or-later (no stand-alone license/notice file found in local candidate)
+- @img/sharp-libvips-linux-arm64@1.1.0: LGPL-3.0-or-later (no stand-alone license/notice file found in local candidate)
+- @img/sharp-libvips-linux-arm@1.1.0: LGPL-3.0-or-later (no stand-alone license/notice file found in local candidate)
+- @img/sharp-libvips-linux-ppc64@1.1.0: LGPL-3.0-or-later (no stand-alone license/notice file found in local candidate)
+- @img/sharp-libvips-linux-s390x@1.1.0: LGPL-3.0-or-later (no stand-alone license/notice file found in local candidate)
+- @img/sharp-libvips-linux-x64@1.1.0: LGPL-3.0-or-later (no stand-alone license/notice file found in local candidate)
+- @img/sharp-libvips-linuxmusl-arm64@1.1.0: LGPL-3.0-or-later (no stand-alone license/notice file found in local candidate)
+- @img/sharp-libvips-linuxmusl-x64@1.1.0: LGPL-3.0-or-later (no stand-alone license/notice file found in local candidate)
+- @img/sharp-linux-arm64@0.34.1: Apache-2.0
+- @img/sharp-linux-arm@0.34.1: Apache-2.0
+- @img/sharp-linux-s390x@0.34.1: Apache-2.0
+- @img/sharp-linux-x64@0.34.1: Apache-2.0
+- @img/sharp-linuxmusl-arm64@0.34.1: Apache-2.0
+- @img/sharp-linuxmusl-x64@0.34.1: Apache-2.0
+- @img/sharp-wasm32@0.34.1: Apache-2.0 AND LGPL-3.0-or-later AND MIT
+- @img/sharp-win32-ia32@0.34.1: Apache-2.0 AND LGPL-3.0-or-later
+- @img/sharp-win32-x64@0.34.1: Apache-2.0 AND LGPL-3.0-or-later
+- @isaacs/fs-minipass@4.0.1: ISC
+- @jridgewell/gen-mapping@0.3.8: MIT
+- @jridgewell/resolve-uri@3.1.2: MIT
+- @jridgewell/set-array@1.2.1: MIT
+- @jridgewell/sourcemap-codec@1.5.0: MIT
+- @jridgewell/trace-mapping@0.3.25: MIT
+- @langchain/core@0.3.56: MIT
+- @langchain/langgraph-checkpoint@0.0.17: MIT
+- @langchain/langgraph-sdk@0.0.73: MIT
+- @langchain/langgraph-sdk@0.1.0: MIT
+- @langchain/langgraph@0.2.72: MIT
+- @mermaid-js/parser@1.2.1: MIT
+- @napi-rs/wasm-runtime@0.2.9: MIT
+- @next/env@15.3.2: MIT (no stand-alone license/notice file found in local candidate)
+- @next/swc-darwin-arm64@15.3.2: MIT (no stand-alone license/notice file found in local candidate)
+- @next/swc-darwin-x64@15.3.2: MIT (no stand-alone license/notice file found in local candidate)
+- @next/swc-linux-arm64-gnu@15.3.2: MIT (no stand-alone license/notice file found in local candidate)
+- @next/swc-linux-arm64-musl@15.3.2: MIT (no stand-alone license/notice file found in local candidate)
+- @next/swc-linux-x64-gnu@15.3.2: MIT (no stand-alone license/notice file found in local candidate)
+- @next/swc-linux-x64-musl@15.3.2: MIT (no stand-alone license/notice file found in local candidate)
+- @next/swc-win32-arm64-msvc@15.3.2: MIT (no stand-alone license/notice file found in local candidate)
+- @next/swc-win32-x64-msvc@15.3.2: MIT (no stand-alone license/notice file found in local candidate)
+- @radix-ui/primitive@1.1.2: MIT (no stand-alone license/notice file found in local candidate)
+- @radix-ui/react-arrow@1.1.6: MIT
+- @radix-ui/react-avatar@1.1.9: MIT
+- @radix-ui/react-compose-refs@1.1.2: MIT (no stand-alone license/notice file found in local candidate)
+- @radix-ui/react-context@1.1.2: MIT (no stand-alone license/notice file found in local candidate)
+- @radix-ui/react-dialog@1.1.13: MIT
+- @radix-ui/react-dismissable-layer@1.1.9: MIT
+- @radix-ui/react-focus-guards@1.1.2: MIT (no stand-alone license/notice file found in local candidate)
+- @radix-ui/react-focus-scope@1.1.6: MIT
+- @radix-ui/react-id@1.1.1: MIT (no stand-alone license/notice file found in local candidate)
+- @radix-ui/react-label@2.1.6: MIT
+- @radix-ui/react-popper@1.2.6: MIT
+- @radix-ui/react-portal@1.1.8: MIT
+- @radix-ui/react-presence@1.1.4: MIT
+- @radix-ui/react-primitive@2.1.2: MIT
+- @radix-ui/react-separator@1.1.6: MIT
+- @radix-ui/react-slot@1.2.2: MIT
+- @radix-ui/react-switch@1.2.4: MIT
+- @radix-ui/react-tooltip@1.2.6: MIT
+- @radix-ui/react-use-callback-ref@1.1.1: MIT (no stand-alone license/notice file found in local candidate)
+- @radix-ui/react-use-controllable-state@1.2.2: MIT
+- @radix-ui/react-use-effect-event@0.0.2: MIT
+- @radix-ui/react-use-escape-keydown@1.1.1: MIT (no stand-alone license/notice file found in local candidate)
+- @radix-ui/react-use-is-hydrated@0.1.0: MIT
+- @radix-ui/react-use-layout-effect@1.1.1: MIT (no stand-alone license/notice file found in local candidate)
+- @radix-ui/react-use-previous@1.1.1: MIT (no stand-alone license/notice file found in local candidate)
+- @radix-ui/react-use-rect@1.1.1: MIT (no stand-alone license/notice file found in local candidate)
+- @radix-ui/react-use-size@1.1.1: MIT (no stand-alone license/notice file found in local candidate)
+- @radix-ui/react-visually-hidden@1.2.2: MIT
+- @radix-ui/rect@1.1.1: MIT (no stand-alone license/notice file found in local candidate)
+- @swc/counter@0.1.3: Apache-2.0 (no stand-alone license/notice file found in local candidate)
+- @swc/helpers@0.5.15: Apache-2.0
+- @tailwindcss/node@4.1.7: MIT
+- @tailwindcss/oxide-android-arm64@4.1.7: MIT
+- @tailwindcss/oxide-darwin-arm64@4.1.7: MIT
+- @tailwindcss/oxide-darwin-x64@4.1.7: MIT
+- @tailwindcss/oxide-freebsd-x64@4.1.7: MIT
+- @tailwindcss/oxide-linux-arm-gnueabihf@4.1.7: MIT
+- @tailwindcss/oxide-linux-arm64-gnu@4.1.7: MIT
+- @tailwindcss/oxide-linux-arm64-musl@4.1.7: MIT
+- @tailwindcss/oxide-linux-x64-gnu@4.1.7: MIT
+- @tailwindcss/oxide-linux-x64-musl@4.1.7: MIT
+- @tailwindcss/oxide-wasm32-wasi@4.1.7: MIT (no stand-alone license/notice file found in local candidate)
+- @tailwindcss/oxide-win32-arm64-msvc@4.1.7: MIT
+- @tailwindcss/oxide-win32-x64-msvc@4.1.7: MIT
+- @tailwindcss/oxide@4.1.7: MIT
+- @tailwindcss/postcss@4.1.7: MIT
+- @tybys/wasm-util@0.9.0: MIT (no stand-alone license/notice file found in local candidate)
+- @types/d3-array@3.2.1: MIT
+- @types/d3-axis@3.0.6: MIT
+- @types/d3-brush@3.0.6: MIT
+- @types/d3-chord@3.0.6: MIT
+- @types/d3-color@3.1.3: MIT
+- @types/d3-contour@3.0.6: MIT
+- @types/d3-delaunay@6.0.4: MIT
+- @types/d3-dispatch@3.0.7: MIT
+- @types/d3-drag@3.0.7: MIT
+- @types/d3-dsv@3.0.7: MIT
+- @types/d3-ease@3.0.2: MIT
+- @types/d3-fetch@3.0.7: MIT
+- @types/d3-force@3.0.10: MIT
+- @types/d3-format@3.0.4: MIT
+- @types/d3-geo@3.1.1: MIT
+- @types/d3-hierarchy@3.1.7: MIT
+- @types/d3-interpolate@3.0.4: MIT
+- @types/d3-path@3.1.1: MIT
+- @types/d3-polygon@3.0.2: MIT
+- @types/d3-quadtree@3.0.6: MIT
+- @types/d3-random@3.0.4: MIT
+- @types/d3-scale-chromatic@3.1.0: MIT
+- @types/d3-scale@4.0.9: MIT
+- @types/d3-selection@3.0.14: MIT
+- @types/d3-shape@3.1.7: MIT
+- @types/d3-time-format@4.0.3: MIT
+- @types/d3-time@3.0.4: MIT
+- @types/d3-timer@3.0.2: MIT
+- @types/d3-transition@3.0.9: MIT
+- @types/d3-zoom@3.0.9: MIT
+- @types/d3@7.4.3: MIT
+- @types/debug@4.1.12: MIT
+- @types/estree-jsx@1.0.5: MIT
+- @types/estree@1.0.7: MIT
+- @types/geojson@7946.0.16: MIT
+- @types/hast@2.3.10: MIT
+- @types/hast@3.0.4: MIT
+- @types/json-schema@7.0.15: MIT
+- @types/katex@0.16.7: MIT
+- @types/mdast@4.0.4: MIT
+- @types/ms@2.1.0: MIT
+- @types/retry@0.12.0: MIT
+- @types/trusted-types@2.0.7: MIT
+- @types/unist@2.0.11: MIT
+- @types/unist@3.0.3: MIT
+- @types/uuid@10.0.0: MIT
+- @ungap/structured-clone@1.3.0: ISC
+- @upsetjs/venn.js@2.0.0: MIT
+- ansi-styles@4.3.0: MIT
+- ansi-styles@5.2.0: MIT
+- aria-hidden@1.2.4: MIT
+- autoprefixer@10.4.21: MIT
+- bail@2.0.2: MIT
+- base64-js@1.5.1: MIT
+- browserslist@4.24.5: MIT
+- busboy@1.6.0: undeclared
+- camelcase@6.3.0: MIT
+- caniuse-lite@1.0.30001718: CC-BY-4.0
+- ccount@2.0.1: MIT
+- chalk@4.1.2: MIT
+- character-entities-html4@2.1.0: MIT
+- character-entities-legacy@1.1.4: MIT
+- character-entities-legacy@3.0.0: MIT
+- character-entities@1.2.4: MIT
+- character-entities@2.0.2: MIT
+- character-reference-invalid@1.1.4: MIT
+- character-reference-invalid@2.0.1: MIT
+- chownr@3.0.0: BlueOak-1.0.0
+- class-variance-authority@0.7.1: Apache-2.0
+- client-only@0.0.1: MIT (no stand-alone license/notice file found in local candidate)
+- clsx@2.1.1: MIT
+- color-convert@2.0.1: MIT
+- color-name@1.1.4: MIT
+- color-string@1.9.1: MIT
+- color@4.2.3: MIT
+- comma-separated-tokens@1.0.8: MIT
+- comma-separated-tokens@2.0.3: MIT
+- commander@7.2.0: MIT
+- commander@8.3.0: MIT
+- console-table-printer@2.12.1: MIT
+- cose-base@1.0.3: MIT
+- cose-base@2.2.0: MIT
+- cssesc@3.0.0: MIT
+- csstype@3.1.3: MIT
+- cytoscape-cose-bilkent@4.1.0: MIT
+- cytoscape-fcose@2.2.0: MIT
+- cytoscape@3.35.1: MIT
+- d3-array@2.12.1: BSD-3-Clause
+- d3-array@3.2.4: ISC
+- d3-array@3.2.5: ISC
+- d3-axis@3.0.1: ISC
+- d3-brush@3.0.1: ISC
+- d3-chord@3.0.2: ISC
+- d3-color@3.1.0: ISC
+- d3-color@3.1.1: ISC
+- d3-contour@4.0.3: ISC
+- d3-delaunay@6.0.6: ISC
+- d3-dispatch@3.0.2: ISC
+- d3-drag@3.0.1: ISC
+- d3-dsv@3.0.2: ISC
+- d3-ease@3.0.1: BSD-3-Clause
+- d3-ease@3.0.2: BSD-3-Clause
+- d3-fetch@3.0.2: ISC
+- d3-force@3.0.1: ISC
+- d3-format@3.1.0: ISC
+- d3-format@3.1.3: ISC
+- d3-geo@3.1.2: ISC
+- d3-hierarchy@3.1.3: ISC
+- d3-interpolate@3.0.1: ISC
+- d3-interpolate@3.0.2: ISC
+- d3-path@1.0.9: BSD-3-Clause
+- d3-path@3.1.0: ISC
+- d3-path@3.1.1: ISC
+- d3-polygon@3.0.2: ISC
+- d3-quadtree@3.0.2: ISC
+- d3-random@3.0.2: ISC
+- d3-sankey@0.12.3: BSD-3-Clause
+- d3-scale-chromatic@3.1.1: ISC
+- d3-scale@4.0.2: ISC
+- d3-scale@4.0.3: ISC
+- d3-selection@3.0.1: ISC
+- d3-shape@1.3.7: BSD-3-Clause
+- d3-shape@3.2.0: ISC
+- d3-shape@3.2.1: ISC
+- d3-time-format@4.1.0: ISC
+- d3-time-format@4.1.1: ISC
+- d3-time@3.1.0: ISC
+- d3-time@3.1.1: ISC
+- d3-timer@3.0.1: ISC
+- d3-timer@3.0.2: ISC
+- d3-transition@3.0.2: ISC
+- d3-zoom@3.0.1: ISC
+- d3@7.9.2: ISC
+- dagre-d3-es@7.0.14: MIT
+- date-fns@4.1.0: MIT
+- dayjs@1.11.23: MIT
+- debug@4.4.1: MIT
+- decamelize@1.2.0: MIT
+- decimal.js-light@2.5.1: MIT
+- decode-named-character-reference@1.1.0: MIT
+- delaunator@5.1.0: ISC
+- dequal@2.0.3: MIT
+- detect-libc@2.0.4: Apache-2.0
+- detect-node-es@1.1.0: MIT
+- devlop@1.1.0: MIT
+- dom-helpers@5.2.1: MIT
+- dompurify@3.5.1: (MPL-2.0 OR Apache-2.0)
+- electron-to-chromium@1.5.155: ISC
+- enhanced-resolve@5.18.1: MIT
+- entities@6.0.0: BSD-2-Clause
+- es-toolkit@1.54.0: MIT
+- esbuild-plugin-tailwindcss@2.0.1: MIT
+- esbuild@0.25.4: MIT
+- escalade@3.2.0: MIT
+- escape-string-regexp@5.0.0: MIT
+- estree-util-is-identifier-name@3.0.0: MIT
+- eventemitter3@4.0.7: MIT
+- extend@3.0.2: MIT
+- fast-equals@5.2.2: MIT
+- fastdom@1.0.12: MIT (no stand-alone license/notice file found in local candidate)
+- fault@1.0.4: MIT
+- format@0.2.2: undeclared (no stand-alone license/notice file found in local candidate)
+- fraction.js@4.3.7: MIT
+- framer-motion@12.12.1: MIT
+- generic-names@4.0.0: MIT
+- get-nonce@1.0.1: MIT
+- graceful-fs@4.2.11: ISC
+- hachure-fill@0.5.2: MIT
+- has-flag@4.0.0: MIT
+- hast-util-from-dom@5.0.1: ISC
+- hast-util-from-html-isomorphic@2.0.0: MIT
+- hast-util-from-html@2.0.3: MIT
+- hast-util-from-parse5@8.0.3: MIT
+- hast-util-is-element@3.0.0: MIT
+- hast-util-parse-selector@2.2.5: MIT
+- hast-util-parse-selector@4.0.0: MIT
+- hast-util-to-jsx-runtime@2.3.6: MIT
+- hast-util-to-text@4.0.2: MIT
+- hast-util-whitespace@3.0.0: MIT
+- hastscript@6.0.0: MIT
+- hastscript@9.0.1: MIT
+- highlight.js@10.7.3: BSD-3-Clause
+- highlightjs-vue@1.0.0: CC0-1.0 (no stand-alone license/notice file found in local candidate)
+- html-url-attributes@3.0.1: MIT
+- iconv-lite@0.6.3: MIT
+- icss-utils@5.1.0: ISC
+- import-meta-resolve@4.2.0: MIT
+- inline-style-parser@0.2.4: MIT
+- internmap@1.0.1: ISC
+- internmap@2.0.3: ISC
+- is-alphabetical@1.0.4: MIT
+- is-alphabetical@2.0.1: MIT
+- is-alphanumerical@1.0.4: MIT
+- is-alphanumerical@2.0.1: MIT
+- is-arrayish@0.3.2: MIT
+- is-decimal@1.0.4: MIT
+- is-decimal@2.0.1: MIT
+- is-hexadecimal@1.0.4: MIT
+- is-hexadecimal@2.0.1: MIT
+- is-plain-obj@4.1.0: MIT
+- jiti@2.4.2: MIT
+- js-tiktoken@1.0.20: MIT (no stand-alone license/notice file found in local candidate)
+- js-tokens@4.0.0: MIT
+- katex@0.16.22: MIT
+- katex@0.16.47: MIT
+- khroma@2.1.0: undeclared
+- langgraph-nextjs-api-passthrough@0.0.4: MIT
+- langsmith@0.3.29: MIT (no stand-alone license/notice file found in local candidate)
+- layout-base@1.0.2: MIT
+- layout-base@2.0.1: MIT
+- lightningcss-darwin-arm64@1.30.1: MPL-2.0
+- lightningcss-darwin-x64@1.30.1: MPL-2.0
+- lightningcss-freebsd-x64@1.30.1: MPL-2.0
+- lightningcss-linux-arm-gnueabihf@1.30.1: MPL-2.0
+- lightningcss-linux-arm64-gnu@1.30.1: MPL-2.0
+- lightningcss-linux-arm64-musl@1.30.1: MPL-2.0
+- lightningcss-linux-x64-gnu@1.30.1: MPL-2.0
+- lightningcss-linux-x64-musl@1.30.1: MPL-2.0
+- lightningcss-win32-arm64-msvc@1.30.1: MPL-2.0
+- lightningcss-win32-x64-msvc@1.30.1: MPL-2.0
+- lightningcss@1.30.1: MPL-2.0
+- loader-utils@3.3.1: MIT
+- lodash-es@4.18.1: MIT
+- lodash.camelcase@4.3.0: MIT
+- lodash@4.17.21: MIT
+- longest-streak@3.1.0: MIT
+- loose-envify@1.4.0: MIT
+- lowlight@1.20.0: MIT
+- lucide-react@0.476.0: ISC
+- magic-string@0.30.17: MIT
+- markdown-table@3.0.4: MIT
+- marked@16.4.2: MIT
+- mdast-util-find-and-replace@3.0.2: MIT
+- mdast-util-from-markdown@2.0.2: MIT
+- mdast-util-gfm-autolink-literal@2.0.1: MIT
+- mdast-util-gfm-footnote@2.1.0: MIT
+- mdast-util-gfm-strikethrough@2.0.0: MIT
+- mdast-util-gfm-table@2.0.0: MIT
+- mdast-util-gfm-task-list-item@2.0.0: MIT
+- mdast-util-gfm@3.1.0: MIT
+- mdast-util-math@3.0.0: MIT
+- mdast-util-mdx-expression@2.0.1: MIT
+- mdast-util-mdx-jsx@3.2.0: MIT
+- mdast-util-mdxjs-esm@2.0.1: MIT
+- mdast-util-phrasing@4.1.0: MIT
+- mdast-util-to-hast@13.2.0: MIT
+- mdast-util-to-markdown@2.1.2: MIT
+- mdast-util-to-string@4.0.0: MIT
+- mermaid@11.17.2: MIT
+- micromark-core-commonmark@2.0.3: MIT
+- micromark-extension-gfm-autolink-literal@2.1.0: MIT
+- micromark-extension-gfm-footnote@2.1.0: MIT
+- micromark-extension-gfm-strikethrough@2.1.0: MIT
+- micromark-extension-gfm-table@2.1.1: MIT
+- micromark-extension-gfm-tagfilter@2.0.0: MIT
+- micromark-extension-gfm-task-list-item@2.1.0: MIT
+- micromark-extension-gfm@3.0.0: MIT
+- micromark-extension-math@3.1.0: MIT
+- micromark-factory-destination@2.0.1: MIT
+- micromark-factory-label@2.0.1: MIT
+- micromark-factory-space@2.0.1: MIT
+- micromark-factory-title@2.0.1: MIT
+- micromark-factory-whitespace@2.0.1: MIT
+- micromark-util-character@2.1.1: MIT
+- micromark-util-chunked@2.0.1: MIT
+- micromark-util-classify-character@2.0.1: MIT
+- micromark-util-combine-extensions@2.0.1: MIT
+- micromark-util-decode-numeric-character-reference@2.0.2: MIT
+- micromark-util-decode-string@2.0.1: MIT
+- micromark-util-encode@2.0.1: MIT
+- micromark-util-html-tag-name@2.0.1: MIT
+- micromark-util-normalize-identifier@2.0.1: MIT
+- micromark-util-resolve-all@2.0.1: MIT
+- micromark-util-sanitize-uri@2.0.1: MIT
+- micromark-util-subtokenize@2.1.0: MIT
+- micromark-util-symbol@2.0.1: MIT
+- micromark-util-types@2.0.2: MIT
+- micromark@4.0.2: MIT
+- minipass@7.1.2: ISC
+- minizlib@3.0.2: MIT
+- mitt@3.0.1: MIT
+- mkdirp@3.0.1: MIT
+- motion-dom@12.12.1: MIT
+- motion-utils@12.12.1: MIT
+- ms@2.1.3: MIT
+- mustache@4.2.0: MIT
+- nanoid@3.3.11: MIT
+- next-themes@0.4.6: MIT
+- next@15.3.2: MIT
+- node-releases@2.0.19: MIT
+- normalize-range@0.1.2: MIT
+- nuqs@2.4.3: MIT
+- object-assign@4.1.1: MIT
+- p-finally@1.0.0: MIT
+- p-queue@6.6.2: MIT
+- p-retry@4.6.2: MIT
+- p-timeout@3.2.0: MIT
+- package-manager-detector@1.10.0: MIT
+- parse-entities@2.0.0: MIT
+- parse-entities@4.0.2: MIT
+- parse5@7.3.0: MIT
+- path-data-parser@0.1.0: MIT
+- picocolors@1.1.1: ISC
+- points-on-curve@0.2.0: MIT
+- points-on-path@0.2.1: MIT
+- postcss-modules-extract-imports@3.1.0: ISC
+- postcss-modules-local-by-default@4.2.0: MIT
+- postcss-modules-scope@3.2.1: ISC
+- postcss-modules-values@4.0.0: ISC
+- postcss-modules@6.0.1: MIT
+- postcss-selector-parser@7.1.0: MIT
+- postcss-value-parser@4.2.0: MIT
+- postcss@8.4.31: MIT
+- postcss@8.5.3: MIT
+- prismjs@1.27.0: MIT
+- prismjs@1.30.0: MIT
+- prop-types@15.8.1: MIT
+- property-information@5.6.0: MIT
+- property-information@7.1.0: MIT
+- react-dom@19.1.0: MIT
+- react-is@16.13.1: MIT
+- react-is@18.3.1: MIT
+- react-markdown@10.1.0: MIT
+- react-remove-scroll-bar@2.3.8: MIT (no stand-alone license/notice file found in local candidate)
+- react-remove-scroll@2.6.3: MIT
+- react-smooth@4.0.4: MIT
+- react-style-singleton@2.2.3: MIT
+- react-syntax-highlighter@15.6.1: MIT
+- react-transition-group@4.4.5: BSD-3-Clause
+- react@19.1.0: MIT
+- recharts-scale@0.4.5: MIT
+- recharts@2.15.3: MIT
+- refractor@3.6.0: MIT
+- rehype-katex@7.0.1: MIT (no stand-alone license/notice file found in local candidate)
+- remark-gfm@4.0.1: MIT
+- remark-math@6.0.0: MIT (no stand-alone license/notice file found in local candidate)
+- remark-parse@11.0.0: MIT
+- remark-rehype@11.1.2: MIT
+- remark-stringify@11.0.0: MIT
+- retry@0.13.1: MIT
+- robust-predicates@3.0.3: Unlicense
+- roughjs@4.6.6: MIT
+- rw@1.3.3: BSD-3-Clause
+- safer-buffer@2.1.2: MIT
+- scheduler@0.26.0: MIT
+- semver@7.7.2: ISC
+- sharp@0.34.1: Apache-2.0
+- simple-swizzle@0.2.2: MIT
+- simple-wcswidth@1.0.1: MIT
+- sonner@2.0.3: MIT
+- source-map-js@1.2.1: BSD-3-Clause
+- space-separated-tokens@1.1.5: MIT
+- space-separated-tokens@2.0.2: MIT
+- streamsearch@1.1.0: undeclared
+- strictdom@1.0.1: MIT (no stand-alone license/notice file found in local candidate)
+- string-hash@1.1.3: CC0-1.0 (no stand-alone license/notice file found in local candidate)
+- stringify-entities@4.0.4: MIT
+- style-to-js@1.1.16: MIT
+- style-to-object@1.0.8: MIT
+- styled-jsx@5.1.6: MIT
+- stylis@4.4.0: MIT
+- supports-color@7.2.0: MIT
+- tailwind-merge@3.3.0: MIT
+- tailwindcss-animate@1.0.7: MIT
+- tailwindcss@4.1.7: MIT
+- tapable@2.2.1: MIT
+- tar@7.4.3: ISC
+- tiny-invariant@1.3.3: MIT
+- tinyexec@1.5.1: MIT
+- trim-lines@3.0.1: MIT
+- trough@2.2.0: MIT
+- ts-dedent@2.3.0: MIT
+- tslib@2.8.0: 0BSD
+- tslib@2.8.1: 0BSD
+- unified@11.0.5: MIT
+- unist-util-find-after@5.0.0: MIT
+- unist-util-is@6.0.0: MIT
+- unist-util-position@5.0.0: MIT
+- unist-util-remove-position@5.0.0: MIT
+- unist-util-stringify-position@4.0.0: MIT
+- unist-util-visit-parents@6.0.1: MIT
+- unist-util-visit@5.0.0: MIT
+- update-browserslist-db@1.1.3: MIT
+- use-callback-ref@1.3.3: MIT
+- use-sidecar@1.1.3: MIT
+- use-stick-to-bottom@1.1.0: MIT
+- use-sync-external-store@1.5.0: MIT
+- util-deprecate@1.0.2: MIT
+- uuid@10.0.0: MIT
+- uuid@11.1.0: MIT
+- uuid@9.0.1: MIT
+- vfile-location@5.0.3: MIT
+- vfile-message@4.0.2: MIT
+- vfile@6.0.3: MIT
+- victory-vendor@36.9.2: MIT AND ISC (no stand-alone license/notice file found in local candidate)
+- web-namespaces@2.0.1: MIT
+- xtend@4.0.2: MIT
+- yallist@5.0.0: BlueOak-1.0.0
+- zod-to-json-schema@3.24.5: ISC
+- zod@3.24.4: MIT
+- zwitch@2.0.4: MIT

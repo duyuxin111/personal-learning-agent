@@ -1,0 +1,15 @@
+target/
+*.log
+*.dumpstream
+.env
+.env.*
+!.env.example
+application-local.*
+.idea/
+.vscode/
+*.iml
+node_modules/
+*.pem
+*.key
+*.p12
+*.jks
