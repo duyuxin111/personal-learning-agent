@@ -1,10 +1,11 @@
 # Frontend notices
 
-- Studio ChatUI license copied from spring-ai-alibaba-studio/agent-chat-ui/LICENSE.
-- npm/ and next-compiled/ contain original license and notice files from the locally installed build dependencies. The dependency catalog is a conservative superset, not a per-chunk software bill of materials.
-- Inter uses the SIL Open Font License 1.1. Its upstream [license](https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt) is reproduced here.
-- KaTeX font copyright and reserved names were read from the exact shipped TTF assets. The same license terms are reproduced alongside those statements.
-- Maven Wrapper retains its embedded META-INF/LICENSE and META-INF/NOTICE in the shipped JAR.
+See the [distribution audit](../docs/third-party-license-final-audit.md), [71-candidate decision list](release-candidates-71.csv) and [client compilation inventory](client-compilation-inventory.csv). Compilation is not proof of surviving bytes in an emitted chunk.
+
+- Studio ChatUI MIT attribution and the original font notices remain in place.
+- npm/ and next-compiled/ are a conservative archive of original notices, not an exact distribution BOM.
+- supplement/ contains notices for separately audited dependencies. FastDom is from the exact npm README. Format preserves the source and README copyright and the terms of the author's MIT grant. The Radix shared license is linked from the pinned upstream revision for primitive 1.1.2. Other Radix historical versions and react-remove-scroll-bar version-specific notice identity are not asserted.
+- Maven Wrapper retains its embedded META-INF/LICENSE and META-INF/NOTICE.
 
 ## Dependency catalog (532 installed candidates)
 
