@@ -21,6 +21,7 @@ import java.util.Optional;
 import com.alibaba.cloud.ai.agent.studio.controller.ExecutionController;
 import com.alibaba.cloud.ai.agent.studio.dto.AgentRunRequest;
 import com.alibaba.cloud.ai.agent.studio.dto.AgentResumeRequest;
+import com.alibaba.cloud.ai.agent.studio.dto.Thread;
 import com.alibaba.cloud.ai.agent.studio.service.ThreadService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.MethodParameter;
@@ -70,9 +71,16 @@ public class AgentRunScopeAdvice extends RequestBodyAdviceAdapter {
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "会话不可访问");
 		}
 		try {
-			if (threadService.getThread(appName, userId, threadId, Optional.empty()).block()
-					.orElse(null) == null) {
-				throw new ResponseStatusException(HttpStatus.FORBIDDEN, "会话不可访问");
+			Thread canonical = threadService.getThread(appName, userId, threadId, Optional.empty())
+					.blockOptional().flatMap(value -> value)
+					.orElseThrow(() -> new ResponseStatusException(HttpStatus.FORBIDDEN, "会话不可访问"));
+			// MySQL collations can match multiple spellings of the same thread ID.
+			// The graph and operation key must use the stored spelling.
+			if (body instanceof AgentRunRequest request) {
+				request.threadId = canonical.threadId();
+			}
+			else if (body instanceof AgentResumeRequest request) {
+				request.threadId = canonical.threadId();
 			}
 		}
 		catch (IllegalArgumentException ex) {

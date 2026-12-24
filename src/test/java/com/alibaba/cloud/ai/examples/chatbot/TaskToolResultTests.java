@@ -40,7 +40,16 @@ class TaskToolResultTests {
 		TaskToolResult result = tool.listTasksResult();
 		String json = new ObjectMapper().writeValueAsString(result);
 		assertThat(json).contains("SYSTEM_ERROR", "\"success\":false").doesNotContain("secret-jdbc-url");
-		assertThat(result.retryable()).isTrue();
+		assertThat(result.retryable()).isFalse();
+	}
+
+	@Test
+	void onlyTransientReadsAreRetryable() {
+		var transientError = new org.springframework.dao.TransientDataAccessResourceException("temporary");
+		when(service.listTasksResult()).thenThrow(transientError);
+		when(service.addTaskResult("Java", "key")).thenThrow(transientError);
+		assertThat(tool.listTasksResult().retryable()).isTrue();
+		assertThat(tool.addTaskResult("Java", "key").retryable()).isFalse();
 	}
 
 	@Test

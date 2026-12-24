@@ -61,6 +61,44 @@ class ReliabilityDatabaseIT extends IsolatedMysqlSupport {
 		assertThat(service.addTaskResult("Different title", key).code()).isEqualTo(TaskToolResult.Code.BUSINESS_ERROR);
 	}
 
+	@Autowired
+	@org.springframework.beans.factory.annotation.Qualifier("addLearningTask")
+	private org.springframework.ai.tool.ToolCallback addCallback;
+	@Autowired private com.fasterxml.jackson.databind.ObjectMapper mapperJson;
+
+	@Test
+	void toolReplayKeepsSingleRowButNewTurnCreatesDistinctTask() throws Exception {
+		String thread = UUID.randomUUID().toString();
+		String title = "Tool replay " + thread;
+		var first = invokeAdd(thread, title, 1);
+		var replay = invokeAdd(thread, title, 1);
+		var next = invokeAdd(thread, title, 2);
+		assertThat(first.path("success").asBoolean()).isTrue();
+		assertThat(replay.path("data").path("replayed").asBoolean()).isTrue();
+		assertThat(replay.path("data").path("id")).isEqualTo(first.path("data").path("id"));
+		assertThat(next.path("data").path("id").asLong()).isPositive()
+				.isNotEqualTo(first.path("data").path("id").asLong());
+		assertThat(mapper.selectCount(Wrappers.<LearningTask>lambdaQuery()
+				.eq(LearningTask::getTitle, title))).isEqualTo(2);
+	}
+
+	private com.fasterxml.jackson.databind.JsonNode invokeAdd(String thread, String title, int turn) throws Exception {
+		var arguments = mapperJson.writeValueAsString(Map.of("title", title));
+		var messages = java.util.stream.IntStream.range(0, turn)
+				.mapToObj(i -> new org.springframework.ai.chat.messages.UserMessage("turn " + i)).toList();
+		var state = com.alibaba.cloud.ai.graph.OverAllStateBuilder.builder().withData(Map.of("messages", messages)).build();
+		var config = RunnableConfig.builder().threadId(thread).build();
+		var context = new com.alibaba.cloud.ai.graph.agent.interceptor.ToolCallExecutionContext(config, state);
+		var request = com.alibaba.cloud.ai.graph.agent.interceptor.ToolCallRequest.builder()
+				.toolName("add_learning_task").toolCallId(UUID.randomUUID().toString()).arguments(arguments)
+				.executionContext(context).build();
+		var response = new TaskOperationInterceptor(mapperJson).interceptToolCall(request, req ->
+				com.alibaba.cloud.ai.graph.agent.interceptor.ToolCallResponse.of(req.getToolCallId(),
+						req.getToolName(), addCallback.call(req.getArguments(),
+								new org.springframework.ai.chat.model.ToolContext(req.getContext()))));
+		return mapperJson.readTree(response.getResult());
+	}
+
 	@Test
 	void concurrentCompletionHasOneWinner() throws Exception {
 		long id = (Long) service.addTaskResult("Concurrent completion", UUID.randomUUID().toString()).data().get("id");

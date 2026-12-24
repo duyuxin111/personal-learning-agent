@@ -15,7 +15,12 @@
  */
 package com.alibaba.cloud.ai.examples.chatbot;
 
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.ObjectReader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.model.ToolContext;
@@ -28,6 +33,7 @@ public final class SafeTaskToolCallback implements ToolCallback {
 	private static final Logger log = LoggerFactory.getLogger(SafeTaskToolCallback.class);
 	private final ToolCallback delegate;
 	private final ObjectMapper mapper;
+	private final ObjectReader argumentsReader;
 	private final LearningTaskTool taskTool;
 
 	public SafeTaskToolCallback(ToolCallback delegate, ObjectMapper mapper) {
@@ -37,6 +43,7 @@ public final class SafeTaskToolCallback implements ToolCallback {
 	public SafeTaskToolCallback(ToolCallback delegate, ObjectMapper mapper, LearningTaskTool taskTool) {
 		this.delegate = delegate;
 		this.mapper = mapper;
+		this.argumentsReader = strictArguments(mapper);
 		this.taskTool = taskTool;
 	}
 
@@ -47,39 +54,54 @@ public final class SafeTaskToolCallback implements ToolCallback {
 		return safe(input, context, () -> delegate.call(input, context));
 	}
 
+	static ObjectReader strictArguments(ObjectMapper mapper) {
+		return mapper.readerFor(JsonNode.class)
+				.with(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
+				.with(JsonParser.Feature.STRICT_DUPLICATE_DETECTION);
+	}
+
 	private String safe(String input, ToolContext context, java.util.function.Supplier<String> action) {
+		JsonNode arguments;
 		try {
-			com.fasterxml.jackson.databind.JsonNode arguments = mapper.readTree(input);
-			String name = getToolDefinition().name();
-			if (arguments == null || !arguments.isObject()
-					|| ("add_learning_task".equals(name) && !arguments.path("title").isTextual())
-					|| ("complete_learning_task".equals(name)
-							&& (!arguments.path("id").isIntegralNumber() || !arguments.path("id").canConvertToLong()))) {
-				return json(TaskToolResult.error(TaskToolResult.Code.INVALID_ARGUMENT,
-						"工具参数缺失或类型错误，请核对参数后重试", false));
-			}
+			arguments = input == null ? null : argumentsReader.readValue(input);
+		}
+		catch (JsonProcessingException ex) {
+			return invalidArguments();
+		}
+		String name = getToolDefinition().name();
+		if (arguments == null || !arguments.isObject() || switch (name) {
+			case "add_learning_task" -> arguments.size() != 1 || !arguments.path("title").isTextual();
+			case "complete_learning_task" -> arguments.size() != 1 || !arguments.path("id").isIntegralNumber()
+					|| !arguments.path("id").canConvertToLong();
+			case "list_learning_tasks" -> !arguments.isEmpty();
+			default -> false;
+		}) {
+			return invalidArguments();
+		}
+		try {
 			if (taskTool != null && "add_learning_task".equals(name)) {
-				Object key = context == null ? null : context.getContext().get(TaskOperationInterceptor.OPERATION_ID_CONTEXT_KEY);
-				return json(taskTool.addTaskResult(arguments.path("title").asText(),
-						key instanceof String operationId ? operationId : null));
+				Object key = context == null ? null
+						: context.getContext().get(TaskOperationInterceptor.OPERATION_ID_CONTEXT_KEY);
+				String operationId = key instanceof String value && !value.isBlank() ? value : null;
+				if (context != null && operationId == null) {
+					log.warn("task_tool operation={} missing_operation_id", name);
+					return json(TaskToolResult.error(TaskToolResult.Code.SYSTEM_ERROR,
+							"缺少操作标识，任务未写入", false));
+				}
+				return json(taskTool.addTaskResult(arguments.path("title").asText(), operationId));
 			}
 			return action.get();
 		}
-		catch (com.fasterxml.jackson.core.JsonProcessingException ex) {
-			return json(TaskToolResult.error(TaskToolResult.Code.INVALID_ARGUMENT,
-					"工具参数不是合法 JSON", false));
-		}
-		catch (IllegalArgumentException ex) {
-			log.warn("task_tool operation={} invalid_arguments", getToolDefinition().name());
-			return json(TaskToolResult.error(TaskToolResult.Code.INVALID_ARGUMENT,
-					"工具参数缺失或类型错误，请核对参数后重试", false));
-		}
 		catch (RuntimeException ex) {
-			log.error("task_tool operation={} callback_failure type={}",
-					getToolDefinition().name(), ex.getClass().getSimpleName());
+			log.error("task_tool operation={} callback_failure type={}", name, ex.getClass().getSimpleName());
 			return json(TaskToolResult.error(TaskToolResult.Code.SYSTEM_ERROR,
 					"操作未确认成功，请核查任务状态后再决定是否重试", false));
 		}
+	}
+
+	private String invalidArguments() {
+		return json(TaskToolResult.error(TaskToolResult.Code.INVALID_ARGUMENT,
+				"工具参数缺失或类型错误，请核对参数后重试", false));
 	}
 
 	private String json(TaskToolResult result) {

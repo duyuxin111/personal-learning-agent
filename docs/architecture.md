@@ -13,3 +13,9 @@
 
 内置 ChatUI 源于上游 Spring AI Alibaba Studio 静态产物。原始前端可编辑源码位于上游仓库 `spring-ai-alibaba-studio/agent-chat-ui`，这里不以其作为 Maven 构建输入。
 
+
+## 工具和会话的边界
+
+工具映射先用严格 JSON 解析，再调用单一业务回调。拒绝重复字段、调用对象后的尾部内容和未知参数。新增回调在 Agent ToolContext 中要求操作标识；拦截器从已恢复的线程及用户消息轮次建立标识。兼容的直接业务创建仍可走原有无操作标识接口。工具结果区分 INVALID_ARGUMENT、业务错误与 SYSTEM_ERROR。查询只对暂态数据访问错误提供可重试提示。
+
+Studio 请求从 MySQL 找到会话后使用持久化的 canonical threadId。历史回显和 Agent 恢复继续使用同一 checkpoint 键空间。该边界面向单用户本地演示，默认绑定回环地址，可以显式配置 SERVER_ADDRESS。线程校验不提供身份认证，也没有为同线程重叠 SSE 调用提供跨进程串行语义。

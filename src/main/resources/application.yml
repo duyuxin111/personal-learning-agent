@@ -23,6 +23,7 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
 
 server:
+  address: "${SERVER_ADDRESS:127.0.0.1}"
   port: 8080
 
 

@@ -39,6 +39,25 @@ class SafeTaskToolCallbackTests {
 		verifyNoInteractions(tool);
 	}
 
+	@org.junit.jupiter.params.ParameterizedTest
+	@org.junit.jupiter.params.provider.ValueSource(strings = {
+			"{\"id\":7,\"id\":8}", "{\"id\":7} {}", "{\"id\":7,\"extra\":true}" })
+	void rejectsAmbiguousArgumentsBeforeDispatch(String input) throws Exception {
+		ToolCallback callback = config.completeLearningTask(tool, mapper);
+		assertThat(mapper.readTree(callback.call(input)).path("code").asText())
+				.isEqualTo("INVALID_ARGUMENT");
+		verifyNoInteractions(tool);
+	}
+
+	@Test
+	void preventsAgentWriteWithoutOperationId() throws Exception {
+		ToolCallback callback = config.addLearningTask(tool, mapper);
+		var context = new org.springframework.ai.chat.model.ToolContext(java.util.Map.of());
+		assertThat(mapper.readTree(callback.call("{\"title\":\"Java\"}", context)).path("code").asText())
+				.isEqualTo("SYSTEM_ERROR");
+		verifyNoInteractions(tool);
+	}
+
 	@Test
 	void validArgumentProducesStructuredResult() throws Exception {
 		when(tool.completeTaskResult(7L)).thenReturn(TaskToolResult.ok("完成", java.util.Map.of("id", 7L)));

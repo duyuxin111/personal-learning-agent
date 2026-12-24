@@ -58,6 +58,15 @@ class AgentRunScopeAdviceTests {
 		assertThat(advice.afterBodyRead(request, null, null, null, null)).isSameAs(request);
 	}
 
+	@Test
+	void normalizesThreadAliasToStoredIdentifier() {
+		when(threads.getThread(eq("research_agent"), eq("user-001"), eq("OWN-THREAD"), any()))
+				.thenReturn(Mono.just(Optional.of(Thread.builder("own-thread").build())));
+		AgentRunRequest request = request("user-001", "OWN-THREAD");
+		advice.afterBodyRead(request, null, null, null, null);
+		assertThat(request.threadId).isEqualTo("own-thread");
+	}
+
 	private AgentRunRequest request(String userId, String threadId) {
 		AgentRunRequest request = new AgentRunRequest();
 		request.appName = "research_agent";

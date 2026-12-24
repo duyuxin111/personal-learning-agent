@@ -29,6 +29,16 @@ flowchart LR
 
 当前 RAG 仅完成文档加载和切分，可离线测试。
 
+### 五层架构
+
+| 层 | 当前实现 |
+|---|---|
+| 表现层 | Studio ChatUI 和 SSE 返回 |
+| Agent 编排层 | ReactAgent 调度 DeepSeek、工具调用和上下文 |
+| 工具接入层 | FunctionToolCallback 描述参数与委托函数，包装器校验 JSON，拦截器注入 operationId |
+| 业务层 | LearningTaskService 定义任务规则与事务，PersistentThreadService 管理会话目录 |
+| 数据层 | MyBatis-Plus 持久化任务和会话，MysqlSaver 保存 Agent 图状态 |
+
 ## 技术栈与运行链
 
 Java 17、Spring Boot 3.5.7、Spring AI 1.1.2、Spring AI Alibaba 1.1.2.2、MyBatis-Plus 3.5.12、MySQL 8、DeepSeek。ChatUI 为上游 Studio 的静态 React 产物。
@@ -36,6 +46,8 @@ Java 17、Spring Boot 3.5.7、Spring AI 1.1.2、Spring AI Alibaba 1.1.2.2、MyBa
 Studio 接收 `/run_sse` 请求，Agent 用 `threadId` 恢复相应上下文，再调用 DeepSeek。模型返回工具名和 JSON 参数时，Agent 调用已注册回调。工具验证参数后进入 `LearningTaskService`，由 MyBatis-Plus Mapper 操作 `learning_task`。工具结果作为下一次模型调用的观察，前端通过 SSE 接收回答。新增任务可按同一线程、同一轮次及标题去重，数据库唯一索引兜底。这个标识对重新发送并产生新轮次的请求并不等价于全局请求 ID。
 
 `PersistentThreadService` 接管 Studio 会话目录，支持创建、查询和软删除。`MysqlSaver` 使用 `GRAPH_THREAD` 和 `GRAPH_CHECKPOINT`。历史展示来自 checkpoint 的消息，不依赖前端内存。更多见 [架构](docs/architecture.md) 和 [开发历史](docs/development-history.md)。
+
+同一会话经 MySQL 匹配后以数据库中的原始线程 ID 运行，避免大小写别名产生不同的操作标识。Agent 新增工具缺少 operationId 时拒绝写入。参数 JSON 拒绝重复键、额外字段及尾随内容。仅明确属于暂态数据库异常的查询结果标记为可重试，应用不会自动重试写入。
 
 ## 环境与启动
 
@@ -51,6 +63,13 @@ $env:MYSQL_USERNAME = '<应用账号>'
 ```
 
 访问 [ChatUI](http://127.0.0.1:8080/chatui/index.html?agent=research_agent)。本项目默认面向单用户演示。会话 ID 校验不提供身份认证，Shell、文件读取和 Python 作为可选工具默认不注册到 Agent。
+
+## 本轮验证
+
+- Java 17 编译通过。离线测试 73 通过、0 失败、0 错误、1 跳过。跳过项为 Windows 符号链接测试。
+- 隔离 MySQL 8.0.46 集成测试 7 通过、0 失败、0 错误、0 跳过，包含并发新增/完成、事务回滚、工具回调重放和 checkpoint 持久化。
+- 文档切分专项 10/10 通过。保留 26 条固定评测案例，本轮没有把整套案例作为真实模型基准运行。
+- 真实 DeepSeek、JVM 重启和浏览器验证记录见 [工程验收与简历证据](docs/engineering-validation.md)。
 
 ## 测试
 
@@ -69,4 +88,3 @@ src/test/            离线测试、隔离 MySQL 测试和评测
 docs/                架构、开发历史和迁移结果
 .mvn/wrapper/        Maven Wrapper
 ```
-

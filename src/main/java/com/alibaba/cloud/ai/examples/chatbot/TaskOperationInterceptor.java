@@ -27,14 +27,17 @@ import com.alibaba.cloud.ai.graph.agent.interceptor.ToolCallHandler;
 import com.alibaba.cloud.ai.graph.agent.interceptor.ToolInterceptor;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.ObjectReader;
 import org.springframework.ai.chat.messages.UserMessage;
 
 /** Stable key for one title in one user turn; replayed tool calls use the same key. */
 public final class TaskOperationInterceptor extends ToolInterceptor {
 	public static final String OPERATION_ID_CONTEXT_KEY = "task_operation_id";
-	private final ObjectMapper mapper;
+	private final ObjectReader argumentsReader;
 
-	public TaskOperationInterceptor(ObjectMapper mapper) { this.mapper = mapper; }
+	public TaskOperationInterceptor(ObjectMapper mapper) {
+		this.argumentsReader = SafeTaskToolCallback.strictArguments(mapper);
+	}
 
 	@Override public String getName() { return "task_operation_id"; }
 
@@ -44,7 +47,10 @@ public final class TaskOperationInterceptor extends ToolInterceptor {
 			return handler.call(request);
 		}
 		try {
-			JsonNode args = mapper.readTree(request.getArguments());
+			if (request.getArguments() == null) {
+				return handler.call(request);
+			}
+			JsonNode args = argumentsReader.readValue(request.getArguments());
 			if (args == null || !args.path("title").isTextual()) return handler.call(request);
 			var execution = request.getExecutionContext().orElseThrow();
 			String threadId = execution.threadId().orElse(null);
@@ -52,6 +58,9 @@ public final class TaskOperationInterceptor extends ToolInterceptor {
 			Object value = execution.state().value("messages").orElse(List.of());
 			long userTurn = value instanceof List<?> messages
 					? messages.stream().filter(UserMessage.class::isInstance).count() : 0;
+			if (userTurn == 0) {
+				return handler.call(request);
+			}
 			String source = threadId + "\u0000" + userTurn + "\u0000" + args.path("title").asText().trim();
 			String operationId = UUID.nameUUIDFromBytes(source.getBytes(StandardCharsets.UTF_8)).toString();
 			Map<String, Object> context = new HashMap<>(request.getContext());

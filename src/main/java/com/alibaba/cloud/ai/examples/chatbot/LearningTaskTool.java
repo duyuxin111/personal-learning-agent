@@ -17,6 +17,7 @@ package com.alibaba.cloud.ai.examples.chatbot;
 
 import org.springframework.stereotype.Component;
 import org.springframework.dao.DataAccessException;
+import org.springframework.dao.TransientDataAccessException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.util.function.Supplier;
@@ -69,7 +70,7 @@ public class LearningTaskTool {
 			log.error("task_tool operation={} database_failure type={}", operation, ex.getClass().getSimpleName());
 			return TaskToolResult.error(TaskToolResult.Code.SYSTEM_ERROR,
 					"数据库暂时不可用，操作未确认成功，请稍后核查",
-					"list_learning_tasks".equals(operation));
+					"list_learning_tasks".equals(operation) && ex instanceof TransientDataAccessException);
 		}
 		catch (RuntimeException ex) {
 			log.error("task_tool operation={} system_failure type={}", operation, ex.getClass().getSimpleName());
